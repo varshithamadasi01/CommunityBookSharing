@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Community Book Sharing{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>📚 BookShare</h2>
+            </div>
+            <div class="nav-links">
+                {% if current_user %}
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('all_books') }}">Browse Books</a>
+                    <a href="{{ url_for('add_book') }}">Add Book</a>
+                    <a href="{{ url_for('user_profile', user_id=current_user.id) }}">My Profile</a>
+                    <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Community Book Sharing System. Group 11B BY.</p>
+        </div>
+    </footer>
+</body>
+</html>

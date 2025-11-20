@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="book-detail">
+    <div class="book-detail-header">
+        <div class="book-detail-image">📖</div>
+        <div class="book-detail-info">
+            <h1>{{ book.title }}</h1>
+            <p style="font-size: 1.2rem; color: #666; margin-bottom: 1rem;">by {{ book.author }}</p>
+            
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                <span style="background: #3498db; color: white; padding: 0.3rem 0.8rem; border-radius: 20px;">
+                    {{ book.genre }}
+                </span>
+                <span style="background: #f39c12; color: white; padding: 0.3rem 0.8rem; border-radius: 20px;">
+                    {{ book.condition }}
+                </span>
+                <span class="{% if book.status == 'available' %}status-available{% else %}status-borrowed{% endif %}">
+                    {{ book.status|title }}
+                </span>
+            </div>
+            
+            <p><strong>Location:</strong> {{ book.location }}</p>
+            <p><strong>Added:</strong> {{ book.added_date }}</p>
+            
+            {% if book.status == 'available' %}
+            <a href="{{ url_for('borrow_book', book_id=book.id) }}" class="btn" style="margin-top: 1rem;">
+                Request to Borrow
+            </a>
+            {% else %}
+            <button class="btn" style="background: #95a5a6; margin-top: 1rem;" disabled>
+                Currently Unavailable
+            </button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div style="margin-bottom: 2rem;">
+        <h3>Description</h3>
+        <p>{{ book.description }}</p>
+    </div>
+    
+    <div class="owner-info">
+        <h3>Book Owner</h3>
+        <p><strong>Name:</strong> {{ owner.name }}</p>
+        <p><strong>Location:</strong> {{ owner.location }}</p>
+        <p><strong>Member Since:</strong> {{ owner.join_date }}</p>
+        <p><strong>Rating:</strong> ⭐ {{ owner.rating }}/5.0</p>
+        <p><strong>Books Shared:</strong> {{ owner.books_shared }}</p>
+        <a href="{{ url_for('user_profile', user_id=owner.id) }}" class="btn" style="margin-top: 1rem;">
+            View Owner Profile
+        </a>
+    </div>
+</div>
+{% endblock %}

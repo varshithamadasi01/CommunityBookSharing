@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-header">
+    <h1>{{ user.name }}</h1>
+    <p style="color: #666; margin-bottom: 1rem;">@{{ user.username }}</p>
+    <p><strong>Location:</strong> {{ user.location }} | <strong>Member Since:</strong> {{ user.join_date }}</p>
+    
+    <div class="profile-stats">
+        <div class="stat">
+            <div class="stat-number">{{ user.books_shared }}</div>
+            <div>Books Shared</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">{{ user.books_borrowed }}</div>
+            <div>Books Borrowed</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number">{{ user.rating }}</div>
+            <div>User Rating</div>
+        </div>
+    </div>
+</div>
+
+<h2>Books Shared by {{ user.name }}</h2>
+<div class="books-grid">
+    {% for book in user_books %}
+    <div class="book-card">
+        <div class="book-image">📚</div>
+        <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p class="book-meta">by {{ book.author }}</p>
+            <p class="book-meta">{{ book.genre }} • {{ book.condition }}</p>
+            <p class="{% if book.status == 'available' %}status-available{% else %}status-borrowed{% endif %}">
+                {{ book.status|title }}
+            </p>
+            <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn" style="margin-top: 1rem; display: block;">
+                View Details
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not user_books %}
+<div style="text-align: center; padding: 2rem; background: white; border-radius: 10px;">
+    <p>No books shared yet.</p>
+    <a href="{{ url_for('add_book') }}" class="btn" style="margin-top: 1rem;">Add Your First Book</a>
+</div>
+{% endif %}
+{% endblock %}

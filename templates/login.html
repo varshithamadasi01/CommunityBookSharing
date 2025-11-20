@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 0 auto; padding: 2rem;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1>Login to BookShare</h1>
+        <p>Access your community book sharing account</p>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <form method="POST" style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <div class="form-group">
+            <label for="identifier">Username or Email *</label>
+            <input type="text" id="identifier" name="identifier" required 
+                   placeholder="Enter your username or email">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" id="password" name="password" required 
+                   placeholder="Enter your password">
+        </div>
+        
+        <button type="submit" class="btn" style="width: 100%; margin-bottom: 1rem;">Login</button>
+        
+        <div style="text-align: center;">
+            <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign up here</a></p>
+        </div>
+    </form>
+
+    <div style="text-align: center; margin-top: 2rem; color: #666;">
+        <h3>Demo Accounts</h3>
+        <p><strong>Username/Email:</strong> john_reader / john@email.com</p>
+        <p><strong>Password:</strong> password123</p>
+    </div>
+</div>
+{% endblock %}

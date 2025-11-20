@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Browse All Books</h1>
+
+<div class="filters">
+    <form class="filter-form" method="GET">
+        <select name="genre">
+            <option value="">All Genres</option>
+            {% for genre in genres %}
+            <option value="{{ genre }}" {% if request.args.get('genre') == genre %}selected{% endif %}>
+                {{ genre }}
+            </option>
+            {% endfor %}
+        </select>
+        
+        <input type="text" name="search" placeholder="Search by title or author..." 
+               value="{{ request.args.get('search', '') }}">
+        
+        <button type="submit" class="btn">Apply Filters</button>
+        <a href="{{ url_for('all_books') }}" class="btn" style="background: #95a5a6;">Clear</a>
+    </form>
+</div>
+
+<div class="books-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <div class="book-image">📖</div>
+        <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p class="book-meta">by {{ book.author }}</p>
+            <p class="book-meta">{{ book.genre }} • {{ book.condition }}</p>
+            <p class="book-meta">Location: {{ book.location }}</p>
+            <p class="book-meta">Owner: {{ book.owner_name }}</p>
+            <p class="{% if book.status == 'available' %}status-available{% else %}status-borrowed{% endif %}">
+                {{ book.status|title }}
+            </p>
+            <a href="{{ url_for('book_detail', book_id=book.id) }}" class="btn" style="margin-top: 1rem; display: block;">
+                View Details
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% if not books %}
+<div style="text-align: center; padding: 3rem; background: white; border-radius: 10px;">
+    <h3>No books found</h3>
+    <p>Try adjusting your search criteria or <a href="{{ url_for('add_book') }}">add a book</a> to the community.</p>
+</div>
+{% endif %}
+{% endblock %}
